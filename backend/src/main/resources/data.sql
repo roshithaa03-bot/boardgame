@@ -18,11 +18,12 @@ MERGE INTO users (user_id, username, email, password_hash, full_name, created_at
 (3, 'bob', 'bob@yahoo.com', '$2a$10$7R9MvL7B8v2H1A7.6m0mquZ07P7E.K7pE2W4K7rKjWfH8M9t1kP4W', 'Bob Martinez', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- Pre-populate user_roles
-MERGE INTO user_roles (user_id, role_id, assigned_at) KEY(user_id, role_id) VALUES
-(1, 1, CURRENT_TIMESTAMP),
-(1, 2, CURRENT_TIMESTAMP),
-(2, 2, CURRENT_TIMESTAMP),
-(3, 2, CURRENT_TIMESTAMP);
+MERGE INTO user_roles (user_id, role_id)
+KEY(user_id, role_id)
+VALUES (1, 1),
+       (1, 2),
+       (2, 2),
+       (3, 2);
 
 -- Pre-populate board games
 MERGE INTO games (game_id, title, description, category_id, min_players, max_players, play_time_minutes, difficulty, rating, price, image_url, created_at, updated_at) KEY(game_id) VALUES
