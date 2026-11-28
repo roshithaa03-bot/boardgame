@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | Board Game Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @media print {
+            nav, footer, .tracking-search-bar, .demo-controls, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+            }
+            .container {
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            .tracking-overview-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="no-print">
+        <a href="index.html" class="brand-link">
+            <h2>🎲 Board Game Hub</h2>
+        </a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="games.html">Explore Games</a>
+            <a href="cart.html">
+                🛒 Cart <span id="cartBadge" class="nav-badge">0</span>
+            </a>
+            <a href="order-tracking.html" class="active">📦 Track Order</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- New Order Celebration Alert -->
+        <div id="newOrderBanner" style="display: none; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 16px 20px; margin-bottom: 25px; color: #065f46;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <h3 style="margin: 0 0 4px 0; color: #047857;">🎉 Order Placed Successfully!</h3>
+                    <p style="margin: 0; font-size: 14px;">Thank you for your order with Board Game Hub. You can monitor the real-time delivery status below.</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="this.parentElement.parentElement.style.display='none'">✕</button>
+            </div>
+        </div>
+
+        <div class="no-print" style="margin-bottom: 20px;">
+            <h1>Track Your Board Game Order</h1>
+            <p style="color: #64748b;">Enter your Order ID to see real-time dispatch and delivery progress</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="tracking-search-bar no-print">
+            <input type="text" id="orderSearchInput" placeholder="Enter Order ID (e.g. BGH-749201)" style="font-size: 15px;">
+            <button type="button" class="btn" onclick="searchOrder()" style="padding: 11px 25px;">🔍 Track Order</button>
+        </div>
+
+        <!-- Recent Orders Selector Chips -->
+        <div class="no-print" id="recentOrdersContainer" style="margin-bottom: 25px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 13px; font-weight: 600; color: #64748b;">Recent Orders:</span>
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Dynamic Tracking Display Container -->
+        <div id="trackingDisplayArea">
+            <!-- Populated via JS -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print">
+        <p>© 2026 Board Game Hub. Real-time Order Tracking & Delivery Support.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/games-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders-manager.js"></script>
+    <script>
+        const STAGE_ORDER = ['placed', 'packed', 'shipped', 'delivered'];
+
+        function initTrackingPage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderIdParam = urlParams.get('orderId');
+            const isNew = urlParams.get('newOrder');
+
+            if (isNew) {
+                const banner = document.getElementById('newOrderBanner');
+                if (banner) banner.style.display = 'block';
+            }
+
+            renderRecentOrdersChips(orderIdParam);
+
+            if (orderIdParam) {
+                document.getElementById('orderSearchInput').value = orderIdParam;
+                loadOrderView(orderIdParam);
+            } else {
+                const orders = getAllOrders();
+                if (orders.length > 0) {
+                    loadOrderView(orders[0].orderId);
+                } else {
+                    renderEmptyTrackingState();
+                }
+            }
+        }
+
+        function renderRecentOrdersChips(activeOrderId) {
+            const container = document.getElementById('recentOrdersContainer');
+            const orders = getAllOrders();
+
+            if (!container) return;
+            if (orders.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'flex';
+            container.innerHTML = '<span style="font-size: 13px; font-weight: 600; color: #64748b;">Recent Orders:</span>';
+
+            orders.forEach(ord => {
+                const isSelected = activeOrderId && ord.orderId.toUpperCase() === activeOrderId.toUpperCase();
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = `btn btn-sm ${isSelected ? 'btn-primary' : 'btn-secondary'}`;
+                chip.style.margin = '0';
+                chip.style.fontSize = '12px';
+                chip.textContent = `#${ord.orderId} (${ord.statusText || ord.status})`;
+                chip.onclick = () => {
+                    document.getElementById('orderSearchInput').value = ord.orderId;
+                    loadOrderView(ord.orderId);
+                };
+                container.appendChild(chip);
+            });
+        }
+
+        function searchOrder() {
+            const input = document.getElementById('orderSearchInput');
+            const orderId = input.value.trim();
+            if (!orderId) {
+                alert('Please enter an Order ID');
+                return;
+            }
+            loadOrderView(orderId);
+        }
+
+        function loadOrderView(orderId) {
+            const container = document.getElementById('trackingDisplayArea');
+            const order = getOrderById(orderId);
+
+            if (!order) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 50px 20px; background: white; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);">
+                        <div style="font-size: 48px; margin-bottom: 12px;">🔎</div>
+                        <h2>Order Not Found</h2>
+                        <p style="color: #64748b; margin: 10px 0 20px 0;">No order matching <strong>"${orderId}"</strong> was found. Please check the ID or place a new order.</p>
+                        <a href="games.html" class="btn">Explore Games Catalog</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Calculate progress percentage
+            const currentIndex = STAGE_ORDER.indexOf(order.status);
+            let progressPercent = 0;
+            if (currentIndex >= 0) {
+                progressPercent = (currentIndex / (STAGE_ORDER.length - 1)) * 100;
+            }
+
+            // Build Stepper Nodes HTML
+            const stepperHtml = STAGE_ORDER.map((stageKey, idx) => {
+                const stageMeta = ORDER_STAGES.find(s => s.key === stageKey);
+                let stateClass = '';
+                if (idx < currentIndex) stateClass = 'completed';
+                else if (idx === currentIndex) stateClass = 'active';
+
+                const icon = (idx < currentIndex) ? '✓' : (stageMeta ? stageMeta.icon : '•');
+
+                return `
+                    <div class="step-node ${stateClass}">
+                        <div class="step-circle">${icon}</div>
+                        <div class="step-title">${stageMeta.title}</div>
+                        <div class="step-desc">${stageMeta.description}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Build Items Table
+            const itemsRows = order.items.map(item => `
+                <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
+                    <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'}" style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; background: #e2e8f0;" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 15px; color: #1e293b;">${item.name}</div>
+                        <div style="font-size: 13px; color: #64748b;">Category: ${item.category || 'Board Game'} • Qty: ${item.quantity}</div>
+                    </div>
+                    <div style="text-align: right; font-weight: 600; font-size: 15px; color: #1e293b;">
+                        ${formatCurrency(item.price * item.quantity)}
+                    </div>
+                </div>
+            `).join('');
+
+            // Build Timeline History
+            const timelineHtml = (order.timeline || []).map(entry => `
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">${entry.time}</div>
+                    <div class="timeline-title">${entry.note || entry.stage}</div>
+                </div>
+            `).join('');
+
+            const statusClass = `status-${order.status}`;
+
+            container.innerHTML = `
+                <!-- Overview Card -->
+                <div class="tracking-overview-card">
+                    <div class="tracking-header">
+                        <div>
+                            <span class="status-pill ${statusClass}">${order.statusText || order.status}</span>
+                            <h2 style="color: #1e293b; margin: 8px 0 4px 0;">Order #${order.orderId}</h2>
+                            <p style="color: #64748b; font-size: 13px; margin: 0;">
+                                Placed on: ${new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                            </p>
+                        </div>
+
+                        <div style="text-align: right;">
+                            <div style="font-size: 13px; color: #64748b;">Estimated Delivery</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #10b981;">
+                                ${order.courier ? order.courier.estimatedDelivery : '2-3 Business Days'}
+                            </div>
+                            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
+                                Carrier: <strong>${order.courier ? order.courier.partner : 'Delhivery'}</strong> (${order.courier ? order.courier.trackingNo : 'AWB-LIVE'})
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Stepper -->
+                    <div class="stepper">
+                        <div class="stepper-progress-line">
+                            <div class="stepper-progress-fill" style="width: ${progressPercent}%;"></div>
+                        </div>
+                        ${stepperHtml}
+                    </div>
+
+                    <!-- Demo Simulation & Quick Actions Controls -->
+                    <div class="no-print demo-controls" style="display: flex; gap: 10px; justify-content: flex-end; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 15px; margin-top: 20px; flex-wrap: wrap;">
+                        <span style="font-size: 12px; color: #64748b; margin-right: auto;">
+                            💡 Demo Tool: Click to simulate delivery stages in real-time
+                        </span>
+                        
+                        ${order.status !== 'delivered' && order.status !== 'cancelled' ? `
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="triggerSimulateStage('${order.orderId}')">
+                                🚀 Advance Next Stage
+                            </button>
+                        ` : ''}
+
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">
+                            🖨️ Print Invoice
+                        </button>
+
+                        ${order.status === 'placed' ? `
+                            <button type="button" class="btn btn-danger btn-sm" onclick="handleCancelOrder('${order.orderId}')">
+                                Cancel Order
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+                    
+                    <!-- Left: Shipment Activity Timeline -->
+                    <div class="timeline-card">
+                        <h3 style="color: #1e293b; margin-bottom: 18px; display: flex; align-items: center; gap: 8px;">
+                            ⏱️ Shipment Activity
+                        </h3>
+                        <div class="timeline">
+                            ${timelineHtml}
+                        </div>
+                    </div>
+
+                    <!-- Right: Delivery & Payment Details -->
+                    <div class="timeline-card">
+                        <h3 style="color: #1e293b; margin-bottom: 18px;">📍 Delivery & Payment</h3>
+                        
+                        <div style="margin-bottom: 16px;">
+                            <strong style="color: #1e293b; font-size: 14px;">Shipping Address:</strong>
+                            <div style="color: #475569; font-size: 14px; margin-top: 4px; line-height: 1.5;">
+                                <strong>${order.customer.fullName}</strong><br>
+                                ${order.customer.address}<br>
+                                ${order.customer.city}, ${order.customer.state} - ${order.customer.pincode}<br>
+                                📞 Mobile: ${order.customer.phone}
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1px solid #f1f5f9; padding-top: 14px; margin-bottom: 16px;">
+                            <strong style="color: #1e293b; font-size: 14px;">Mode of Payment:</strong>
+                            <div style="color: #475569; font-size: 14px; margin-top: 4px;">
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span style="font-weight: 600; color: #1e293b;">${order.payment.modeLabel || order.payment.method}</span>
+                                    <span class="badge-free" style="font-size: 11px;">${order.payment.status}</span>
+                                </div>
+                                <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
+                                    Ref ID: ${order.payment.transactionId}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1px solid #f1f5f9; padding-top: 14px;">
+                            <strong style="color: #1e293b; font-size: 14px;">Items in this Shipment (${order.items.length}):</strong>
+                            <div style="margin-top: 10px;">
+                                ${itemsRows}
+                            </div>
+                            
+                            <div style="margin-top: 15px; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span>${formatCurrency(order.subtotal)}</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Delivery Fee:</span>
+                                    <span>${order.deliveryFee === 0 ? '<span style="color:#10b981; font-weight:bold;">FREE</span>' : formatCurrency(order.deliveryFee)}</span>
+                                </div>
+                                <div class="summary-row summary-total" style="font-size: 17px;">
+                                    <span>Total Amount:</span>
+                                    <span>${formatCurrency(order.total)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function triggerSimulateStage(orderId) {
+            const updated = advanceOrderStage(orderId);
+            if (updated) {
+                loadOrderView(orderId);
+                renderRecentOrdersChips(orderId);
+                showToast(`Status updated to "${updated.statusText}"!`, 'info');
+            }
+        }
+
+        function handleCancelOrder(orderId) {
+            if (confirm("Are you sure you want to cancel this order?")) {
+                cancelOrder(orderId);
+                loadOrderView(orderId);
+                renderRecentOrdersChips(orderId);
+                showToast("Order has been cancelled.", 'error');
+            }
+        }
+
+        function renderEmptyTrackingState() {
+            const container = document.getElementById('trackingDisplayArea');
+            container.innerHTML = `
+                <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);">
+                    <div style="font-size: 52px; margin-bottom: 12px;">📦</div>
+                    <h2>No Orders Found Yet</h2>
+                    <p style="color: #64748b; margin: 10px 0 20px 0;">You haven't placed any orders yet. Explore our board games and place your first order!</p>
+                    <a href="games.html" class="btn">Explore Games Catalog</a>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', initTrackingPage);
+    </script>
+</body>
+</html>

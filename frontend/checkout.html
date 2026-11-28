@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Payment | Board Game Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="brand-link">
+            <h2>🎲 Board Game Hub</h2>
+        </a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="games.html">Explore Games</a>
+            <a href="cart.html">
+                🛒 Cart <span id="cartBadge" class="nav-badge">0</span>
+            </a>
+            <a href="order-tracking.html">📦 Track Order</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div style="margin-bottom: 25px;">
+            <h1>Checkout & Payment</h1>
+            <p style="color: #64748b;">Complete your delivery details and choose your preferred payment mode</p>
+        </div>
+
+        <form id="checkoutForm" onsubmit="handlePlaceOrder(event)">
+            <div class="checkout-container">
+                
+                <!-- Left Column: Shipping Address & Mode of Payment -->
+                <div>
+                    <!-- Section 1: Delivery Address -->
+                    <div class="checkout-card">
+                        <h3>📍 1. Delivery Address</h3>
+                        
+                        <div class="form-row">
+                            <div>
+                                <label for="custName" style="font-weight: 600; font-size: 13px;">Full Name *</label>
+                                <input type="text" id="custName" required placeholder="e.g. Roshitha Sharma" value="Roshitha Sharma">
+                            </div>
+                            <div>
+                                <label for="custPhone" style="font-weight: 600; font-size: 13px;">Mobile Number * (10 Digits)</label>
+                                <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="e.g. 9876543210" value="9876543210">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="custAddress" style="font-weight: 600; font-size: 13px;">Flat, House No., Building & Street Address *</label>
+                            <input type="text" id="custAddress" required placeholder="e.g. Flat 304, Green Valley Apartments, 5th Cross" value="Flat 304, Green Valley Apartments">
+                        </div>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="custCity" style="font-weight: 600; font-size: 13px;">City *</label>
+                                <input type="text" id="custCity" required placeholder="e.g. Bengaluru" value="Bengaluru">
+                            </div>
+                            <div>
+                                <label for="custState" style="font-weight: 600; font-size: 13px;">State *</label>
+                                <select id="custState" required>
+                                    <option value="Karnataka" selected>Karnataka</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Delhi">Delhi NCR</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Other">Other State</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="custPincode" style="font-weight: 600; font-size: 13px;">PIN Code * (6 Digits)</label>
+                                <input type="text" id="custPincode" required pattern="[0-9]{6}" placeholder="e.g. 560001" value="560001">
+                            </div>
+                            <div>
+                                <label for="custEmail" style="font-weight: 600; font-size: 13px;">Email Address (for order updates)</label>
+                                <input type="email" id="custEmail" placeholder="roshitha@example.com" value="roshitha@example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Mode of Payment -->
+                    <div class="checkout-card">
+                        <h3>💳 2. Mode of Payment</h3>
+                        <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Select how you would like to pay for your board game order:</p>
+
+                        <!-- Option A: UPI -->
+                        <div class="payment-option active" id="optionUPI" onclick="selectPaymentMode('UPI')">
+                            <label class="payment-option-header" style="cursor: pointer;">
+                                <input type="radio" name="paymentMode" value="UPI" checked onclick="selectPaymentMode('UPI')">
+                                <span>⚡ UPI (Google Pay, PhonePe, Paytm, QR Code)</span>
+                                <span class="badge-free" style="margin-left: auto; font-size: 11px;">Fast & Zero Fee</span>
+                            </label>
+
+                            <div class="payment-details-panel" id="panelUPI">
+                                <p style="font-size: 13px; color: #475569; margin-bottom: 10px;">Select your preferred UPI method:</p>
+                                
+                                <div class="upi-app-buttons">
+                                    <button type="button" class="upi-app-btn selected" onclick="selectUpiSubOption('gpay', this)">
+                                        🔵 Google Pay
+                                    </button>
+                                    <button type="button" class="upi-app-btn" onclick="selectUpiSubOption('phonepe', this)">
+                                        🟣 PhonePe
+                                    </button>
+                                    <button type="button" class="upi-app-btn" onclick="selectUpiSubOption('paytm', this)">
+                                        🟦 Paytm
+                                    </button>
+                                    <button type="button" class="upi-app-btn" onclick="selectUpiSubOption('qr', this)">
+                                        📷 Scan QR Code
+                                    </button>
+                                </div>
+
+                                <!-- UPI ID Input -->
+                                <div id="upiIdSubPanel">
+                                    <label style="font-size: 13px; font-weight: 600;">Enter UPI ID / VPA</label>
+                                    <div style="display: flex; gap: 8px;">
+                                        <input type="text" id="upiIdInput" placeholder="username@upi or 9876543210@paytm" value="roshitha@okaxis" style="margin: 0;">
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="verifyUpiId()" style="margin: 0; white-space: nowrap;">Verify</button>
+                                    </div>
+                                    <p id="upiVerifyMsg" style="font-size: 12px; color: #10b981; margin-top: 6px;">✓ Verified: Roshitha (Axis Bank)</p>
+                                </div>
+
+                                <!-- UPI QR Code Display -->
+                                <div id="upiQrSubPanel" style="display: none;">
+                                    <div class="qr-code-box">
+                                        <svg class="qr-code-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                            <!-- Realistic SVG QR Code Representation -->
+                                            <rect width="100" height="100" fill="#ffffff" />
+                                            <rect x="10" y="10" width="24" height="24" fill="#20243a" />
+                                            <rect x="14" y="14" width="16" height="16" fill="#ffffff" />
+                                            <rect x="18" y="18" width="8" height="8" fill="#20243a" />
+
+                                            <rect x="66" y="10" width="24" height="24" fill="#20243a" />
+                                            <rect x="70" y="14" width="16" height="16" fill="#ffffff" />
+                                            <rect x="74" y="18" width="8" height="8" fill="#20243a" />
+
+                                            <rect x="10" y="66" width="24" height="24" fill="#20243a" />
+                                            <rect x="14" y="70" width="16" height="16" fill="#ffffff" />
+                                            <rect x="18" y="74" width="8" height="8" fill="#20243a" />
+
+                                            <rect x="42" y="15" width="16" height="6" fill="#f5a623" />
+                                            <rect x="45" y="25" width="10" height="10" fill="#20243a" />
+                                            <rect x="40" y="42" width="20" height="16" fill="#20243a" />
+                                            <rect x="68" y="42" width="12" height="14" fill="#20243a" />
+                                            <rect x="15" y="45" width="16" height="10" fill="#20243a" />
+                                            <rect x="42" y="68" width="16" height="8" fill="#20243a" />
+                                            <rect x="66" y="66" width="24" height="24" fill="#20243a" />
+                                            <rect x="72" y="72" width="12" height="12" fill="#ffffff" />
+                                            <rect x="76" y="76" width="4" height="4" fill="#f5a623" />
+                                        </svg>
+                                        <p style="font-weight: 600; color: #1e293b; font-size: 14px; margin-bottom: 4px;">UPI ID: boardgamehub@upi</p>
+                                        <p style="font-size: 12px; color: #64748b;">Scan using any UPI App (Google Pay, PhonePe, Paytm, BHIM)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Option B: Cash on Delivery -->
+                        <div class="payment-option" id="optionCOD" onclick="selectPaymentMode('COD')">
+                            <label class="payment-option-header" style="cursor: pointer;">
+                                <input type="radio" name="paymentMode" value="COD" onclick="selectPaymentMode('COD')">
+                                <span>💵 Cash on Delivery (COD)</span>
+                            </label>
+
+                            <div class="payment-details-panel" id="panelCOD">
+                                <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+                                    Pay with cash or UPI / QR scanner directly to the courier agent upon doorstep delivery.
+                                </p>
+                                
+                                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+                                    <label style="font-size: 13px; font-weight: 600;">Confirm Order Captcha *</label>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px;">
+                                        <div id="codCaptchaCode" style="background: #20243a; color: #ffc857; font-weight: bold; font-size: 20px; letter-spacing: 5px; padding: 8px 16px; border-radius: 6px; user-select: none;">
+                                            7482
+                                        </div>
+                                        <input type="text" id="codCaptchaInput" placeholder="Enter code" style="width: 140px; margin: 0; text-align: center; font-weight: bold; letter-spacing: 2px;">
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="refreshCaptcha()" style="margin: 0;">↻</button>
+                                    </div>
+                                    <p id="captchaError" style="font-size: 12px; color: #ef4444; margin-top: 4px; display: none;">Please enter the exact 4-digit code shown above.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Option C: Card Payment -->
+                        <div class="payment-option" id="optionCARD" onclick="selectPaymentMode('CARD')">
+                            <label class="payment-option-header" style="cursor: pointer;">
+                                <input type="radio" name="paymentMode" value="CARD" onclick="selectPaymentMode('CARD')">
+                                <span>💳 Credit / Debit Card</span>
+                            </label>
+
+                            <div class="payment-details-panel" id="panelCARD">
+                                <div>
+                                    <label style="font-size: 13px; font-weight: 600;">Card Number</label>
+                                    <input type="text" id="cardNumberInput" placeholder="4111 2222 3333 4444" maxlength="19">
+                                </div>
+                                <div class="form-row">
+                                    <div>
+                                        <label style="font-size: 13px; font-weight: 600;">Expiry Date (MM/YY)</label>
+                                        <input type="text" placeholder="12/28" maxlength="5">
+                                    </div>
+                                    <div>
+                                        <label style="font-size: 13px; font-weight: 600;">CVV</label>
+                                        <input type="password" placeholder="123" maxlength="3">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Summary Preview -->
+                <div>
+                    <div class="checkout-card" style="position: sticky; top: 20px;">
+                        <h3>📋 Order Summary</h3>
+                        
+                        <div id="checkoutItemsList" style="max-height: 280px; overflow-y: auto; margin-bottom: 15px;">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="summarySubtotal">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Charges:</span>
+                            <span id="summaryDeliveryFee">FREE</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total Payable:</span>
+                            <span id="summaryTotal" style="color: #0f172a;">₹0</span>
+                        </div>
+
+                        <button type="submit" id="placeOrderBtn" class="btn btn-block" style="font-size: 17px; padding: 15px; margin-top: 22px;">
+                            🔒 Place Order Now
+                        </button>
+
+                        <div style="margin-top: 15px; text-align: center; font-size: 12px; color: #64748b;">
+                            By placing your order, you agree to Board Game Hub terms of service.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Board Game Hub. Secure payments via UPI & Cash on Delivery.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/games-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders-manager.js"></script>
+    <script>
+        let currentPaymentMode = 'UPI';
+        let currentUpiSub = 'gpay';
+        let currentCaptcha = '7482';
+
+        function loadCheckoutData() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert("Your cart is empty! Redirecting to games catalog...");
+                window.location.href = "games.html";
+                return;
+            }
+
+            const totals = getCartTotals();
+            const listContainer = document.getElementById("checkoutItemsList");
+            
+            listContainer.innerHTML = cart.map(item => `
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
+                    <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; background: #e2e8f0;" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 14px; color: #1e293b;">${item.name}</div>
+                        <div style="font-size: 12px; color: #64748b;">Qty: ${item.quantity} × ${formatCurrency(item.price)}</div>
+                    </div>
+                    <div style="font-weight: 600; font-size: 14px;">
+                        ${formatCurrency(item.price * item.quantity)}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById("summarySubtotal").textContent = formatCurrency(totals.subtotal);
+            document.getElementById("summaryDeliveryFee").innerHTML = totals.deliveryFee === 0 
+                ? '<span style="color:#10b981; font-weight:bold;">FREE</span>' 
+                : formatCurrency(totals.deliveryFee);
+            document.getElementById("summaryTotal").textContent = formatCurrency(totals.total);
+
+            refreshCaptcha();
+        }
+
+        function selectPaymentMode(mode) {
+            currentPaymentMode = mode;
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('active'));
+            const activeCard = document.getElementById('option' + mode);
+            if (activeCard) {
+                activeCard.classList.add('active');
+                const radio = activeCard.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+            }
+        }
+
+        function selectUpiSubOption(type, btn) {
+            currentUpiSub = type;
+            document.querySelectorAll('.upi-app-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            const idPanel = document.getElementById('upiIdSubPanel');
+            const qrPanel = document.getElementById('upiQrSubPanel');
+
+            if (type === 'qr') {
+                idPanel.style.display = 'none';
+                qrPanel.style.display = 'block';
+            } else {
+                idPanel.style.display = 'block';
+                qrPanel.style.display = 'none';
+                const input = document.getElementById('upiIdInput');
+                if (type === 'gpay') input.value = 'roshitha@okaxis';
+                else if (type === 'phonepe') input.value = '9876543210@ybl';
+                else if (type === 'paytm') input.value = '9876543210@paytm';
+                verifyUpiId();
+            }
+        }
+
+        function verifyUpiId() {
+            const val = document.getElementById('upiIdInput').value.trim();
+            const msg = document.getElementById('upiVerifyMsg');
+            if (val.includes('@') && val.length >= 5) {
+                msg.textContent = `✓ Verified VPA: ${val} (Active)`;
+                msg.style.color = '#10b981';
+            } else {
+                msg.textContent = `⚠ Please enter a valid UPI ID (e.g. name@upi)`;
+                msg.style.color = '#ef4444';
+            }
+        }
+
+        function refreshCaptcha() {
+            currentCaptcha = Math.floor(1000 + Math.random() * 9000).toString();
+            const el = document.getElementById('codCaptchaCode');
+            if (el) el.textContent = currentCaptcha;
+            const input = document.getElementById('codCaptchaInput');
+            if (input) input.value = '';
+            document.getElementById('captchaError').style.display = 'none';
+        }
+
+        function handlePlaceOrder(event) {
+            event.preventDefault();
+
+            // Validate COD Captcha if COD chosen
+            if (currentPaymentMode === 'COD') {
+                const entered = document.getElementById('codCaptchaInput').value.trim();
+                if (entered !== currentCaptcha) {
+                    document.getElementById('captchaError').style.display = 'block';
+                    return;
+                }
+            }
+
+            // Gather inputs
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            const totals = getCartTotals();
+            const orderId = 'BGH-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Compute Estimated Delivery Date (3 days from now)
+            const estDate = new Date();
+            estDate.setDate(estDate.getDate() + 3);
+            const estFormatted = estDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            let modeLabel = 'UPI';
+            if (currentPaymentMode === 'UPI') {
+                modeLabel = currentUpiSub === 'qr' ? 'UPI (QR Code Payment)' : `UPI (${document.getElementById('upiIdInput').value})`;
+            } else if (currentPaymentMode === 'COD') {
+                modeLabel = 'Cash on Delivery (Pay at Doorstep)';
+            } else {
+                modeLabel = 'Credit/Debit Card (Online)';
+            }
+
+            const newOrder = {
+                orderId: orderId,
+                createdAt: new Date().toISOString(),
+                status: 'placed',
+                statusText: 'Order Placed',
+                courier: {
+                    partner: 'Delhivery Express',
+                    trackingNo: 'DEL' + Math.floor(10000000 + Math.random() * 90000000) + 'IN',
+                    estimatedDelivery: estFormatted
+                },
+                customer: {
+                    fullName: document.getElementById('custName').value,
+                    phone: document.getElementById('custPhone').value,
+                    email: document.getElementById('custEmail').value || 'customer@example.com',
+                    address: document.getElementById('custAddress').value,
+                    city: document.getElementById('custCity').value,
+                    state: document.getElementById('custState').value,
+                    pincode: document.getElementById('custPincode').value
+                },
+                payment: {
+                    method: currentPaymentMode,
+                    modeLabel: modeLabel,
+                    transactionId: currentPaymentMode === 'COD' ? 'COD-PAY-ON-DELIVERY' : ('TXN-' + Date.now()),
+                    status: currentPaymentMode === 'COD' ? 'Pending (Pay on Delivery)' : 'Paid Successfully'
+                },
+                items: [...cart],
+                subtotal: totals.subtotal,
+                deliveryFee: totals.deliveryFee,
+                total: totals.total,
+                timeline: [
+                    {
+                        stage: 'placed',
+                        time: new Date().toLocaleString('en-IN'),
+                        note: currentPaymentMode === 'COD' 
+                            ? 'Order placed with Cash on Delivery confirmed' 
+                            : 'Payment received successfully via ' + modeLabel
+                    }
+                ]
+            };
+
+            // Save order using orders-manager
+            saveOrder(newOrder);
+
+            // Clear shopping cart
+            clearCart();
+
+            // Disable button and show message
+            const btn = document.getElementById('placeOrderBtn');
+            btn.disabled = true;
+            btn.textContent = "⏳ Processing Order...";
+
+            setTimeout(() => {
+                window.location.href = `order-tracking.html?orderId=${newOrder.orderId}&newOrder=1`;
+            }, 800);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCheckoutData);
+    </script>
+</body>
+</html>

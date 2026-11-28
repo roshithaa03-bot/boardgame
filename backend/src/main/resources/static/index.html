@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Game Hub - Explore, Play, Master</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar (Member 1: User Interface and Navigation Module) -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-dice-6-fill brand-icon fs-3 me-2"></i>
+                <span class="fs-4">Board Game <span class="text-primary">Hub</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="games.html"><i class="bi bi-grid-3x3-gap me-1"></i>Explore Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="bi bi-cart3 me-1"></i>Cart <span id="cartBadge" class="badge bg-warning text-dark ms-1">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="checkout.html"><i class="bi bi-credit-card me-1"></i>Checkout</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="order-tracking.html"><i class="bi bi-truck me-1"></i>Track Order</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="favorites.html"><i class="bi bi-heart me-1"></i>My Favorites</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="games.html#addModal" class="btn btn-primary btn-sm px-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#addGameModal">
+                            <i class="bi bi-plus-circle me-1"></i>Add Game
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Module -->
+    <header class="hero-section text-center">
+        <div class="container py-4">
+            <span class="badge bg-primary bg-opacity-25 text-primary px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-stars me-1"></i> The Premier Tabletop Gaming Database
+            </span>
+            <h1 class="display-4 fw-bold text-white mb-3">Discover Your Next Favorite Board Game</h1>
+            <p class="lead text-secondary mx-auto mb-4" style="max-width: 680px;">
+                Explore classic strategies, frantic party favorites, and immersive cooperative campaigns. Powered by a high-performance relational database.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="games.html" class="btn btn-primary btn-lg px-4 rounded-pill shadow">
+                    <i class="bi bi-search me-2"></i>Browse Catalog
+                </a>
+                <a href="favorites.html" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+                    <i class="bi bi-heart-fill text-danger me-2"></i>Saved Games
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Browse Categories Section -->
+    <main class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold text-white mb-0">Popular Categories</h3>
+                <p class="text-secondary small">Filter and find games by gameplay style</p>
+            </div>
+            <a href="games.html" class="btn btn-sm btn-outline-secondary">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row g-3" id="categoriesGrid">
+            <!-- Dynamically populated from API -->
+            <div class="col-12 text-center text-secondary py-3">Loading categories...</div>
+        </div>
+
+        <!-- Featured Games Section -->
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+            <div>
+                <h3 class="fw-bold text-white mb-0">Featured Top-Rated Games</h3>
+                <p class="text-secondary small">Community curated board games with the highest ratings</p>
+            </div>
+            <a href="games.html" class="btn btn-sm btn-outline-secondary">See Full Catalog <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row" id="featuredGamesGrid">
+            <!-- Dynamically populated from API -->
+            <div class="col-12 text-center text-secondary py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2">Connecting to Board Game Hub Database...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center text-secondary small">
+            <p class="mb-1"><strong>Board Game Hub</strong> — College Engineering Project</p>
+            <p class="mb-0 text-muted">Designed by Team: Member 1 (Frontend), Member 2 (Backend), Member 3 (Auth), Member 4 (Database & Testing), Member 5 (DevOps).</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        async function loadHomeData() {
+            try {
+                // 1. Load Categories
+                const categories = await fetchJson(`${API_BASE}/categories`);
+                const catContainer = document.getElementById('categoriesGrid');
+                catContainer.innerHTML = categories.map(cat => `
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <a href="games.html?category=${cat.categoryId}" class="text-decoration-none">
+                            <div class="p-3 text-center rounded-3 bg-dark border border-secondary border-opacity-25 h-100 hover-shadow">
+                                <i class="bi ${cat.iconClass || 'bi-dice-5'} fs-2 text-primary mb-2"></i>
+                                <h6 class="text-white mb-0">${cat.categoryName}</h6>
+                            </div>
+                        </a>
+                    </div>
+                `).join('');
+
+                // 2. Load Games & Favorites
+                const [games, favorites] = await Promise.all([
+                    fetchJson(`${API_BASE}/games`),
+                    fetchJson(`${API_BASE}/favorites/user/${CURRENT_USER_ID}`).catch(() => [])
+                ]);
+
+                const favIds = new Set(favorites.map(f => f.game.gameId));
+                const topGames = games.sort((a, b) => b.rating - a.rating).slice(0, 6);
+
+                const gamesContainer = document.getElementById('featuredGamesGrid');
+                gamesContainer.innerHTML = topGames.map(g => createGameCardHtml(g, favIds.has(g.gameId))).join('');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('featuredGamesGrid').innerHTML = `
+                    <div class="col-12 text-center text-danger py-4">
+                        <i class="bi bi-exclamation-triangle fs-2"></i>
+                        <p class="mt-2">Failed to load data. Make sure the Spring Boot application is running!</p>
+                    </div>
+                `;
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadHomeData);
+    </script>
+</body>
+</html>

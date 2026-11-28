@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: board-game-hub
+    runtime: docker
+    branch: integration
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/games
+    envVars:
+      - key: H2_CONSOLE_ENABLED
+        value: "false"

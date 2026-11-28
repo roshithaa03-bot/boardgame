@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Payment - Board Game Hub</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .payment-card-opt {
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        .payment-card-opt.active {
+            border-color: #f59e0b;
+            background-color: rgba(245, 158, 11, 0.08);
+        }
+        .payment-card-opt input[type="radio"] {
+            accent-color: #f59e0b;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-dice-6-fill brand-icon fs-3 me-2"></i>
+                <span class="fs-4">Board Game <span class="text-primary">Hub</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="games.html"><i class="bi bi-grid-3x3-gap me-1"></i>Explore Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="bi bi-cart3 me-1"></i>Cart <span id="cartBadge" class="badge bg-warning text-dark ms-1">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="checkout.html"><i class="bi bi-credit-card me-1"></i>Checkout</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="order-tracking.html"><i class="bi bi-truck me-1"></i>Track Order</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Checkout Container -->
+    <main class="container my-5">
+        <div class="mb-4">
+            <h2 class="fw-bold text-white mb-1"><i class="bi bi-shield-check text-warning me-2"></i>Checkout & Payment</h2>
+            <p class="text-secondary small mb-0">Provide delivery coordinates and choose payment mode: UPI or Cash on Delivery</p>
+        </div>
+
+        <form id="checkoutForm" onsubmit="handlePlaceOrder(event)">
+            <div class="row g-4">
+                
+                <!-- Left Column: Shipping & Payment Modes -->
+                <div class="col-lg-7">
+                    
+                    <!-- Section 1: Delivery Address -->
+                    <div class="card bg-dark border-secondary border-opacity-25 p-4 rounded-4 mb-4">
+                        <h4 class="text-white mb-3 d-flex align-items-center">
+                            <i class="bi bi-geo-alt-fill text-danger me-2"></i>1. Shipping & Delivery Address
+                        </h4>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-secondary">Full Recipient Name *</label>
+                                <input type="text" class="form-control" id="custName" required value="Roshitha Sharma" placeholder="e.g. Roshitha Sharma">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-secondary">Mobile Number * (10 Digits)</label>
+                                <input type="tel" class="form-control" id="custPhone" required pattern="[0-9]{10}" value="9876543210" placeholder="e.g. 9876543210">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-secondary">Street Address, House/Flat No. *</label>
+                                <input type="text" class="form-control" id="custAddress" required value="Flat 402, Sunshine Heights, MG Road" placeholder="e.g. Flat 402, Sunshine Heights">
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label small text-secondary">City *</label>
+                                <input type="text" class="form-control" id="custCity" required value="Bengaluru" placeholder="e.g. Bengaluru">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small text-secondary">State *</label>
+                                <select class="form-select" id="custState" required>
+                                    <option value="Karnataka" selected>Karnataka</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Delhi">Delhi NCR</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-secondary">Pincode *</label>
+                                <input type="text" class="form-control" id="custPincode" required pattern="[0-9]{6}" value="560001" placeholder="560001">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-secondary">Email Address (Optional for invoice)</label>
+                                <input type="email" class="form-control" id="custEmail" value="roshitha@example.com" placeholder="email@example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Mode of Payment -->
+                    <div class="card bg-dark border-secondary border-opacity-25 p-4 rounded-4">
+                        <h4 class="text-white mb-3 d-flex align-items-center">
+                            <i class="bi bi-wallet2 text-warning me-2"></i>2. Mode of Payment
+                        </h4>
+                        <p class="text-secondary small mb-3">Choose your preferred transaction channel:</p>
+
+                        <!-- Option A: UPI -->
+                        <div class="payment-card-opt p-3 mb-3 active" id="optUPI" onclick="choosePayment('UPI')">
+                            <div class="form-check d-flex align-items-center justify-content-between p-0">
+                                <label class="form-check-label text-white fw-bold d-flex align-items-center gap-2 cursor-pointer mb-0">
+                                    <input class="form-check-input ms-0 me-2" type="radio" name="paymentOption" value="UPI" checked onclick="choosePayment('UPI')">
+                                    <i class="bi bi-lightning-charge-fill text-warning"></i>
+                                    <span>UPI (Google Pay, PhonePe, Paytm, QR Code)</span>
+                                </label>
+                                <span class="badge bg-success bg-opacity-25 text-success">Zero Fee • Instant</span>
+                            </div>
+
+                            <div class="mt-3 pt-3 border-top border-secondary border-opacity-25" id="upiDetails">
+                                <div class="d-flex gap-2 flex-wrap mb-3">
+                                    <button type="button" class="btn btn-sm btn-outline-warning active" id="btnGpay" onclick="selectUpiApp('gpay', this)">
+                                        🔵 Google Pay
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-warning" id="btnPhonepe" onclick="selectUpiApp('phonepe', this)">
+                                        🟣 PhonePe
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-warning" id="btnPaytm" onclick="selectUpiApp('paytm', this)">
+                                        🟦 Paytm
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-warning" id="btnQr" onclick="selectUpiApp('qr', this)">
+                                        📷 Scan QR Code
+                                    </button>
+                                </div>
+
+                                <div id="upiIdSection">
+                                    <label class="form-label small text-secondary">Enter UPI ID / VPA</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="upiVpaInput" value="roshitha@okaxis" placeholder="username@upi">
+                                        <button class="btn btn-outline-secondary" type="button" onclick="verifyVpa()">Verify</button>
+                                    </div>
+                                    <div id="vpaStatus" class="small text-success mt-1">✓ Verified VPA (Axis Bank)</div>
+                                </div>
+
+                                <div id="upiQrSection" style="display: none;" class="text-center p-3 bg-black rounded-3 mt-2">
+                                    <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100" height="100" fill="#ffffff" />
+                                        <rect x="10" y="10" width="24" height="24" fill="#0f172a" />
+                                        <rect x="14" y="14" width="16" height="16" fill="#ffffff" />
+                                        <rect x="18" y="18" width="8" height="8" fill="#0f172a" />
+                                        <rect x="66" y="10" width="24" height="24" fill="#0f172a" />
+                                        <rect x="70" y="14" width="16" height="16" fill="#ffffff" />
+                                        <rect x="74" y="18" width="8" height="8" fill="#0f172a" />
+                                        <rect x="10" y="66" width="24" height="24" fill="#0f172a" />
+                                        <rect x="14" y="70" width="16" height="16" fill="#ffffff" />
+                                        <rect x="18" y="74" width="8" height="8" fill="#0f172a" />
+                                        <rect x="42" y="15" width="16" height="6" fill="#f59e0b" />
+                                        <rect x="45" y="25" width="10" height="10" fill="#0f172a" />
+                                        <rect x="40" y="42" width="20" height="16" fill="#0f172a" />
+                                        <rect x="68" y="42" width="12" height="14" fill="#0f172a" />
+                                        <rect x="42" y="68" width="16" height="8" fill="#0f172a" />
+                                        <rect x="66" y="66" width="24" height="24" fill="#0f172a" />
+                                    </svg>
+                                    <div class="text-white small fw-bold mt-2">boardgamehub@upi</div>
+                                    <div class="text-secondary small">Scan using any UPI App (GPay, PhonePe, Paytm, BHIM)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Option B: Cash on Delivery -->
+                        <div class="payment-card-opt p-3 mb-3" id="optCOD" onclick="choosePayment('COD')">
+                            <div class="form-check d-flex align-items-center justify-content-between p-0">
+                                <label class="form-check-label text-white fw-bold d-flex align-items-center gap-2 cursor-pointer mb-0">
+                                    <input class="form-check-input ms-0 me-2" type="radio" name="paymentOption" value="COD" onclick="choosePayment('COD')">
+                                    <i class="bi bi-cash-coin text-success"></i>
+                                    <span>Cash on Delivery (COD)</span>
+                                </label>
+                                <span class="badge bg-secondary">Pay at Doorstep</span>
+                            </div>
+
+                            <div class="mt-3 pt-3 border-top border-secondary border-opacity-25" id="codDetails" style="display: none;">
+                                <p class="text-secondary small mb-2">Pay in cash or scan QR when courier partner delivers package to your address.</p>
+                                <div class="p-3 bg-black rounded-3">
+                                    <label class="form-label small text-secondary">Anti-Spam Order Verification *</label>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div id="codCaptchaLabel" class="bg-secondary text-warning fw-bold px-3 py-2 rounded font-monospace fs-5">8391</div>
+                                        <input type="text" class="form-control text-center font-monospace fw-bold" id="codCaptchaInput" placeholder="Enter code" style="width: 140px;">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="genCaptcha()">↻</button>
+                                    </div>
+                                    <div id="codErr" class="text-danger small mt-1" style="display: none;">Captcha code does not match.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Review & Place Order Button -->
+                <div class="col-lg-5">
+                    <div class="card bg-dark border-secondary border-opacity-25 p-4 rounded-4 sticky-top shadow-lg" style="top: 90px;">
+                        <h4 class="text-white mb-3">Order Summary</h4>
+                        
+                        <div id="checkoutSummaryItems" style="max-height: 250px; overflow-y: auto;" class="mb-3">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <div class="d-flex justify-content-between text-secondary mb-2">
+                            <span>Subtotal:</span>
+                            <span class="text-white fw-semibold" id="sumSubtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-secondary mb-2">
+                            <span>Shipping / Handling:</span>
+                            <span class="text-white fw-semibold" id="sumShipping">FREE</span>
+                        </div>
+
+                        <hr class="border-secondary border-opacity-50 my-3">
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fs-5 text-white">Grand Total:</span>
+                            <span class="fs-4 fw-bold text-warning" id="sumTotal">₹0</span>
+                        </div>
+
+                        <button type="submit" id="submitOrderBtn" class="btn btn-warning text-dark fw-bold btn-lg w-100 py-3 rounded-pill shadow">
+                            <i class="bi bi-lock-fill me-2"></i>Place Order Now
+                        </button>
+
+                        <div class="text-center text-secondary small mt-3">
+                            <i class="bi bi-shield-check text-success me-1"></i>Encrypted SSL & 100% Genuine Tabletop Guarantee
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center text-secondary small">
+            <p class="mb-1"><strong>Board Game Hub</strong> — Secure Checkout with UPI & Cash on Delivery</p>
+            <p class="mb-0 text-muted">© 2026 Board Game Hub.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentMode = 'UPI';
+        let currentUpiSub = 'gpay';
+        let currentCaptcha = '8391';
+
+        function initCheckout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert("Your cart is empty! Redirecting to games catalog...");
+                window.location.href = "games.html";
+                return;
+            }
+
+            const totals = getCartTotals();
+            const container = document.getElementById('checkoutSummaryItems');
+
+            container.innerHTML = cart.map(item => `
+                <div class="d-flex align-items-center justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'}" 
+                             style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px;" alt="${item.name}">
+                        <div>
+                            <div class="text-white small fw-bold">${item.name}</div>
+                            <div class="text-secondary small">Qty: ${item.quantity} × ${formatCurrency(item.price)}</div>
+                        </div>
+                    </div>
+                    <div class="text-white fw-bold small">${formatCurrency(item.price * item.quantity)}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('sumSubtotal').textContent = formatCurrency(totals.subtotal);
+            document.getElementById('sumShipping').innerHTML = totals.deliveryFee === 0 ? '<span class="text-success fw-bold">FREE</span>' : formatCurrency(totals.deliveryFee);
+            document.getElementById('sumTotal').textContent = formatCurrency(totals.total);
+
+            genCaptcha();
+        }
+
+        function choosePayment(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.payment-card-opt').forEach(el => el.classList.remove('active'));
+            const opt = document.getElementById('opt' + mode);
+            if (opt) {
+                opt.classList.add('active');
+                const radio = opt.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+            }
+
+            document.getElementById('upiDetails').style.display = mode === 'UPI' ? 'block' : 'none';
+            document.getElementById('codDetails').style.display = mode === 'COD' ? 'block' : 'none';
+        }
+
+        function selectUpiApp(type, btn) {
+            currentUpiSub = type;
+            document.querySelectorAll('#upiDetails .btn-outline-warning').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const idSec = document.getElementById('upiIdSection');
+            const qrSec = document.getElementById('upiQrSection');
+
+            if (type === 'qr') {
+                idSec.style.display = 'none';
+                qrSec.style.display = 'block';
+            } else {
+                idSec.style.display = 'block';
+                qrSec.style.display = 'none';
+                const input = document.getElementById('upiVpaInput');
+                if (type === 'gpay') input.value = 'roshitha@okaxis';
+                else if (type === 'phonepe') input.value = '9876543210@ybl';
+                else if (type === 'paytm') input.value = '9876543210@paytm';
+                verifyVpa();
+            }
+        }
+
+        function verifyVpa() {
+            const vpa = document.getElementById('upiVpaInput').value.trim();
+            const status = document.getElementById('vpaStatus');
+            if (vpa.includes('@')) {
+                status.className = 'small text-success mt-1';
+                status.textContent = `✓ Verified VPA: ${vpa} (Active)`;
+            } else {
+                status.className = 'small text-danger mt-1';
+                status.textContent = `⚠ Please enter a valid UPI address (e.g. user@upi)`;
+            }
+        }
+
+        function genCaptcha() {
+            currentCaptcha = Math.floor(1000 + Math.random() * 9000).toString();
+            document.getElementById('codCaptchaLabel').textContent = currentCaptcha;
+            document.getElementById('codCaptchaInput').value = '';
+            document.getElementById('codErr').style.display = 'none';
+        }
+
+        function handlePlaceOrder(e) {
+            e.preventDefault();
+
+            if (currentMode === 'COD') {
+                const entered = document.getElementById('codCaptchaInput').value.trim();
+                if (entered !== currentCaptcha) {
+                    document.getElementById('codErr').style.display = 'block';
+                    return;
+                }
+            }
+
+            const cart = getCart();
+            const totals = getCartTotals();
+            const orderId = 'BGH-' + Math.floor(100000 + Math.random() * 900000);
+
+            const estDate = new Date();
+            estDate.setDate(estDate.getDate() + 3);
+            const estFormatted = estDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            let modeLabel = 'UPI';
+            if (currentMode === 'UPI') {
+                modeLabel = currentUpiSub === 'qr' ? 'UPI (QR Code Payment)' : `UPI (${document.getElementById('upiVpaInput').value})`;
+            } else {
+                modeLabel = 'Cash on Delivery (Pay at Doorstep)';
+            }
+
+            const newOrder = {
+                orderId: orderId,
+                createdAt: new Date().toISOString(),
+                status: 'placed',
+                statusText: 'Order Placed',
+                courier: {
+                    partner: 'Delhivery Express',
+                    trackingNo: 'DEL' + Math.floor(10000000 + Math.random() * 90000000) + 'IN',
+                    estimatedDelivery: estFormatted
+                },
+                customer: {
+                    fullName: document.getElementById('custName').value,
+                    phone: document.getElementById('custPhone').value,
+                    email: document.getElementById('custEmail').value || 'customer@example.com',
+                    address: document.getElementById('custAddress').value,
+                    city: document.getElementById('custCity').value,
+                    state: document.getElementById('custState').value,
+                    pincode: document.getElementById('custPincode').value
+                },
+                payment: {
+                    method: currentMode,
+                    modeLabel: modeLabel,
+                    transactionId: currentMode === 'COD' ? 'COD-PAY-ON-DELIVERY' : ('TXN-' + Date.now()),
+                    status: currentMode === 'COD' ? 'Pending (Pay on Delivery)' : 'Paid Successfully'
+                },
+                items: [...cart],
+                subtotal: totals.subtotal,
+                deliveryFee: totals.deliveryFee,
+                total: totals.total,
+                timeline: [
+                    {
+                        stage: 'placed',
+                        time: new Date().toLocaleString('en-IN'),
+                        note: currentMode === 'COD' ? 'Order confirmed with Cash on Delivery' : 'Paid via ' + modeLabel
+                    }
+                ]
+            };
+
+            saveOrder(newOrder);
+            clearCart();
+
+            const btn = document.getElementById('submitOrderBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Securing Order...`;
+
+            setTimeout(() => {
+                window.location.href = `order-tracking.html?orderId=${newOrder.orderId}&newOrder=1`;
+            }, 700);
+        }
+
+        document.addEventListener('DOMContentLoaded', initCheckout);
+    </script>
+</body>
+</html>

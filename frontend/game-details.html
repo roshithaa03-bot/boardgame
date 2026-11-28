@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Details | Board Game Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="brand-link">
+            <h2>🎲 Board Game Hub</h2>
+        </a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="games.html">Explore Games</a>
+            <a href="cart.html">
+                🛒 Cart <span id="cartBadge" class="nav-badge">0</span>
+            </a>
+            <a href="order-tracking.html">📦 Track Order</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div style="margin-bottom: 20px;">
+            <a class="btn btn-secondary btn-sm" href="games.html">← Back to Catalog</a>
+        </div>
+
+        <div class="game-card" id="gameDetails" style="padding: 28px;">
+            <h1>Loading game details...</h1>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Board Game Hub. Free shipping on orders over ₹500.</p>
+    </footer>
+
+    <!-- Required Scripts in Proper Dependency Order -->
+    <script src="js/games-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/game-details.js"></script>
+</body>
+</html>

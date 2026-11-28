@@ -1,0 +1,25 @@
+
+# Java
+*.class
+target/
+*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Environment
+.env
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Deployment artifacts
+frontend.zip
+backend/.git/
+backend/.mvn/
+backend/mvnw
+**/.DS_Store
+**/target/

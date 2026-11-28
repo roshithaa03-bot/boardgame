@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Board Game Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="brand-link">
+            <h2>🎲 Board Game Hub</h2>
+        </a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="games.html">Explore Games</a>
+            <a href="cart.html">
+                🛒 Cart <span id="cartBadge" class="nav-badge">0</span>
+            </a>
+            <a href="order-tracking.html">📦 Track Order</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="active">Register</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-box">
+            <h1>Create Account</h1>
+            <p style="color: #64748b; margin-top: 4px;">Join Board Game Hub today!</p>
+
+            <form id="registerForm">
+                <label style="font-weight: 600; font-size: 13px;">Name</label>
+                <input type="text" id="registerName" placeholder="Enter your name" required>
+
+                <label style="font-weight: 600; font-size: 13px;">Email</label>
+                <input type="email" id="registerEmail" placeholder="Enter email" required>
+
+                <label style="font-weight: 600; font-size: 13px;">Password</label>
+                <input type="password" id="registerPassword" placeholder="Create password" required>
+
+                <button type="submit" class="btn-block">Register</button>
+            </form>
+
+            <p id="registerMessage" style="margin-top: 12px; font-weight: 600;"></p>
+            <p style="margin-top: 15px; font-size: 14px; text-align: center;">
+                Already have an account? <a href="login.html" style="color: #f5a623; font-weight: bold;">Login here</a>
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Board Game Hub</p>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

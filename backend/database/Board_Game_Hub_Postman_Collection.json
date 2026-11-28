@@ -1,0 +1,281 @@
+{
+	"info": {
+		"_postman_id": "b8d2345a-9a90-48e2-b1c4-boardgamehub",
+		"name": "Board Game Hub API - Member 4 Testing Suite",
+		"description": "Comprehensive Postman test collection for testing all REST endpoints, CRUD operations, database queries, and response validations for Board Game Hub.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Categories Module",
+			"item": [
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"categoryName\": \"Deck Building\",\n    \"description\": \"Games where players construct and refine their card deck during gameplay.\",\n    \"iconClass\": \"bi-stack\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Games Module (CRUD)",
+			"item": [
+				{
+					"name": "Get All Games",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/games",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "games"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Game By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/games/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "games", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Games by Title",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/games/search?query=cat",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "games", "search"],
+							"query": [
+								{
+									"key": "query",
+									"value": "cat"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filter Games by Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/games/category/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "games", "category", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Game (POST)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Splendor\",\n    \"description\": \"Renaissance merchants acquire gemstone mines, transport ships, and artisan shops to score prestige points.\",\n    \"categoryId\": 1,\n    \"minPlayers\": 2,\n    \"maxPlayers\": 4,\n    \"playTimeMinutes\": 30,\n    \"difficulty\": \"Easy\",\n    \"rating\": 4.65,\n    \"price\": 39.99,\n    \"imageUrl\": \"https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/games",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "games"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Game (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Catan - Deluxe Edition\",\n    \"description\": \"Updated 6th edition with wood pieces and deluxe resource hexes.\",\n    \"categoryId\": 1,\n    \"minPlayers\": 3,\n    \"maxPlayers\": 4,\n    \"playTimeMinutes\": 90,\n    \"difficulty\": \"Medium\",\n    \"rating\": 4.85,\n    \"price\": 54.99,\n    \"imageUrl\": \"https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/games/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "games", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Game (DELETE)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/games/10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "games", "10"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Favorites Module",
+			"item": [
+				{
+					"name": "Get User Favorites",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/favorites/user/2",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "favorites", "user", "2"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Game to Favorites",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/favorites?userId=2&gameId=4",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "favorites"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "2"
+								},
+								{
+									"key": "gameId",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Game from Favorites",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/favorites?userId=2&gameId=4",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "favorites"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "2"
+								},
+								{
+									"key": "gameId",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Users Module",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"david\",\n    \"email\": \"david@gmail.com\",\n    \"fullName\": \"David Clark\",\n    \"password\": \"SecurePass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "register"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}

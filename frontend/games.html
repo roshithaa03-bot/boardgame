@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Games | Board Game Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="brand-link">
+            <h2>🎲 Board Game Hub</h2>
+        </a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="games.html" class="active">Explore Games</a>
+            <a href="cart.html">
+                🛒 Cart <span id="cartBadge" class="nav-badge">0</span>
+            </a>
+            <a href="checkout.html">💳 Checkout</a>
+            <a href="order-tracking.html">📦 Track Order</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Top Action Bar -->
+    <div style="background: #e2e8f0; padding: 10px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px;">
+        <div>
+            <strong>⚡ Fast Delivery across India</strong> • Free Shipping on Orders ₹500+ • <strong>Modes of Payment:</strong> UPI & Cash on Delivery
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="cart.html" class="btn btn-secondary btn-sm" style="margin: 0;">🛒 View Cart</a>
+            <a href="checkout.html" class="btn btn-sm" style="margin: 0; background: #10b981; color: white;">💳 Checkout / Place Order</a>
+            <a href="order-tracking.html" class="btn btn-outline btn-sm" style="margin: 0;">📦 Track Order</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+                <h1>Explore Board Games</h1>
+                <p style="color: #64748b;">Add your favourite board games to cart, checkout with UPI or Cash on Delivery, and track doorstep delivery.</p>
+            </div>
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search games by title or description..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Strategy">Strategy</option>
+            <option value="Family">Family</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Puzzle">Puzzle</option>
+        </select>
+
+        <div class="grid" id="gamesContainer"></div>
+    </main>
+
+    <!-- Floating Sticky Cart & Checkout Bar -->
+    <div id="stickyCartBar" style="position: fixed; bottom: 0; left: 0; right: 0; background: #20243a; color: white; padding: 12px 6%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 -4px 15px rgba(0,0,0,0.2); z-index: 999; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 20px;">🛒</span>
+            <div>
+                <strong id="stickyCartCount">0 Items in Cart</strong>
+                <span id="stickyCartTotal" style="color: #ffc857; font-weight: bold; margin-left: 8px;">₹0</span>
+                <span style="font-size: 12px; color: #cbd5e1; margin-left: 6px;">(UPI & Cash on Delivery Available)</span>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="cart.html" class="btn btn-secondary btn-sm" style="margin: 0;">View Cart</a>
+            <a href="checkout.html" class="btn btn-success btn-sm" style="margin: 0;">Proceed to Checkout →</a>
+            <a href="order-tracking.html" class="btn btn-outline btn-sm" style="margin: 0; color: white; border-color: white;">Track Order</a>
+        </div>
+    </div>
+
+    <footer style="margin-bottom: 60px;">
+        <p>© 2026 Board Game Hub. Fast Delivery & Secure Checkout across India.</p>
+    </footer>
+
+    <script src="js/games-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function updateStickyBar() {
+            const totals = getCartTotals();
+            document.getElementById('stickyCartCount').textContent = `${totals.count} Item${totals.count === 1 ? '' : 's'} in Cart`;
+            document.getElementById('stickyCartTotal').textContent = formatCurrency(totals.total);
+        }
+
+        // Hook into cart updates
+        const originalSave = saveCart;
+        saveCart = function(c) {
+            originalSave(c);
+            updateStickyBar();
+        };
+
+        document.addEventListener('DOMContentLoaded', updateStickyBar);
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookmarked Favorites - Board Game Hub</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-dice-6-fill brand-icon fs-3 me-2"></i>
+                <span class="fs-4">Board Game <span class="text-primary">Hub</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="games.html"><i class="bi bi-grid-3x3-gap me-1"></i>Explore Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="favorites.html"><i class="bi bi-heart me-1"></i>My Favorites</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-white mb-1"><i class="bi bi-heart-fill text-danger me-2"></i>My Bookmarked Favorites</h2>
+                <p class="text-secondary small mb-0">Saved board games linked to User ID 2 (Alice Johnson) in the database</p>
+            </div>
+            <a href="games.html" class="btn btn-outline-light btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i>Explore More Games
+            </a>
+        </div>
+
+        <div class="row" id="favoritesContainer">
+            <div class="col-12 text-center text-secondary py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2">Fetching bookmarked games from database...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        async function loadUserFavorites() {
+            try {
+                const favorites = await fetchJson(`${API_BASE}/favorites/user/${CURRENT_USER_ID}`);
+                const container = document.getElementById('favoritesContainer');
+
+                if (favorites.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12 text-center text-secondary py-5">
+                            <i class="bi bi-heartbreak fs-1 text-muted"></i>
+                            <h4 class="mt-3 text-white">No Favorites Saved Yet</h4>
+                            <p class="text-secondary">Click the heart icon on any board game card to bookmark it to your favorites table!</p>
+                            <a href="games.html" class="btn btn-primary mt-2">Browse Games</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = favorites.map(fav => `
+                    <div class="col-md-6 col-lg-4 mb-4" id="fav-card-${fav.game.gameId}">
+                        <div class="game-card h-100">
+                            <img src="${fav.game.imageUrl || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'}" 
+                                 class="game-card-img" alt="${fav.game.title}">
+                            <div class="game-card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="category-badge">${fav.game.category ? fav.game.category.categoryName : 'Board Game'}</span>
+                                    <span class="rating-pill"><i class="bi bi-star-fill text-warning me-1"></i>${fav.game.rating.toFixed(2)}</span>
+                                </div>
+                                <h5 class="card-title fw-bold text-white mb-2">${fav.game.title}</h5>
+                                <p class="card-text text-secondary small flex-grow-1">${fav.game.description.substring(0, 90)}...</p>
+                                <div class="d-flex gap-2 mt-3">
+                                    <a href="details.html?id=${fav.game.gameId}" class="btn btn-outline-light btn-sm flex-grow-1">
+                                        <i class="bi bi-eye me-1"></i>View Details
+                                    </a>
+                                    <button class="btn btn-danger btn-sm" onclick="removeFavoriteRecord(${fav.game.gameId})">
+                                        <i class="bi bi-trash me-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('favoritesContainer').innerHTML = `
+                    <div class="col-12 text-center text-danger py-5">
+                        <i class="bi bi-exclamation-triangle fs-2"></i>
+                        <p class="mt-2">Failed to load favorites. Ensure backend is running.</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function removeFavoriteRecord(gameId) {
+            try {
+                await fetchJson(`${API_BASE}/favorites?userId=${CURRENT_USER_ID}&gameId=${gameId}`, { method: 'DELETE' });
+                const card = document.getElementById(`fav-card-${gameId}`);
+                if (card) card.remove();
+                // If empty now, reload
+                if (document.querySelectorAll('#favoritesContainer .col-md-6').length === 0) {
+                    loadUserFavorites();
+                }
+            } catch (err) {
+                alert('Could not remove favorite: ' + err.message);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadUserFavorites);
+    </script>
+</body>
+</html>

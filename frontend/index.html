@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Game Hub | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="brand-link">
+            <h2>🎲 Board Game Hub</h2>
+        </a>
+        <div>
+            <a href="index.html" class="active">Home</a>
+            <a href="games.html">Explore Games</a>
+            <a href="cart.html">
+                🛒 Cart <span id="cartBadge" class="nav-badge">0</span>
+            </a>
+            <a href="checkout.html">💳 Checkout</a>
+            <a href="order-tracking.html">📦 Track Order</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+
+    <!-- Announcement Bar -->
+    <div style="background: #e2e8f0; padding: 10px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px;">
+        <div>
+            ⚡ <strong>Exclusive Deals:</strong> Free Shipping on orders over ₹500 • <strong>Payment Modes:</strong> UPI (Instant) & Cash on Delivery
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="cart.html" class="btn btn-secondary btn-sm" style="margin: 0;">🛒 View Cart</a>
+            <a href="checkout.html" class="btn btn-sm" style="margin: 0; background: #10b981; color: white;">💳 Checkout / Place Order</a>
+            <a href="order-tracking.html" class="btn btn-outline btn-sm" style="margin: 0;">📦 Track Order</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <main class="container">
+        <section class="hero">
+            <span style="background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; color: #ffc857; display: inline-block; margin-bottom: 15px;">
+                ⚡ Fast Shipping Across India • UPI & Cash on Delivery Available
+            </span>
+            <h1>Welcome to Board Game Hub!</h1>
+            <p>Discover, explore, buy and track top-rated tabletop board games with instant checkout.</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 15px;">
+                <a href="games.html" class="btn">Explore Games Catalog</a>
+                <a href="cart.html" class="btn btn-secondary">🛒 View Shopping Cart</a>
+                <a href="order-tracking.html" class="btn btn-outline" style="border-color: #ffc857; color: #ffc857;">📦 Track Order</a>
+            </div>
+        </section>
+
+        <!-- Featured Games (Quick Buy / Add to Cart) -->
+        <section style="margin-top: 45px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <div>
+                    <h2>🔥 Popular Games - Quick Order</h2>
+                    <p style="color: #64748b; font-size: 14px;">Instant Add to Cart and Checkout</p>
+                </div>
+                <a href="games.html" class="btn btn-secondary btn-sm">See All Games →</a>
+            </div>
+
+            <div class="grid" id="homeFeaturedGrid">
+                <!-- Populated by JavaScript from GAMES_DATA -->
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section style="margin-top: 45px;">
+            <h2 style="text-align:center;">Explore Categories</h2>
+
+            <div class="grid">
+                <div class="game-card">
+                    <h3>♟️ Strategy Games</h3>
+                    <p style="color: #64748b;">Challenge your tactical planning, decision making, and cognitive foresight.</p>
+                    <a href="games.html" class="btn btn-secondary btn-sm" style="margin-top: 15px;">View Strategy</a>
+                </div>
+
+                <div class="game-card">
+                    <h3>👨‍👩‍👧‍👦 Family Games</h3>
+                    <p style="color: #64748b;">Enjoy entertaining, light-hearted games with friends and family of all ages.</p>
+                    <a href="games.html" class="btn btn-secondary btn-sm" style="margin-top: 15px;">View Family</a>
+                </div>
+
+                <div class="game-card">
+                    <h3>🧩 Puzzle Games</h3>
+                    <p style="color: #64748b;">Improve your logical thinking and wordplay through engaging puzzles.</p>
+                    <a href="games.html" class="btn btn-secondary btn-sm" style="margin-top: 15px;">View Puzzle</a>
+                </div>
+
+                <div class="game-card">
+                    <h3>🗺️ Adventure Games</h3>
+                    <p style="color: #64748b;">Discover exciting thematic challenges, quest building, and global adventures.</p>
+                    <a href="games.html" class="btn btn-secondary btn-sm" style="margin-top: 15px;">View Adventure</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works / Shopping & Delivery -->
+        <section style="margin-top: 50px; background: white; padding: 35px 25px; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);">
+            <h2 style="text-align: center; margin-bottom: 25px; color: #1e293b;">How Board Game Hub Works</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center;">
+                <div>
+                    <div style="font-size: 36px; margin-bottom: 8px;">🛒</div>
+                    <h3 style="font-size: 17px; margin-bottom: 6px;">1. Add to Cart</h3>
+                    <p style="font-size: 13px; color: #64748b;">Choose games from our collection and customize your quantity.</p>
+                </div>
+                <div>
+                    <div style="font-size: 36px; margin-bottom: 8px;">💳</div>
+                    <h3 style="font-size: 17px; margin-bottom: 6px;">2. Choose Payment Mode</h3>
+                    <p style="font-size: 13px; color: #64748b;">Pay instantly with UPI (Google Pay, PhonePe, Paytm, QR) or Cash on Delivery (COD).</p>
+                </div>
+                <div>
+                    <div style="font-size: 36px; margin-bottom: 8px;">🔒</div>
+                    <h3 style="font-size: 17px; margin-bottom: 6px;">3. Place Order</h3>
+                    <p style="font-size: 13px; color: #64748b;">Instant verification, secure order receipt, and automated tracking generation.</p>
+                </div>
+                <div>
+                    <div style="font-size: 36px; margin-bottom: 8px;">🚚</div>
+                    <h3 style="font-size: 17px; margin-bottom: 6px;">4. Real-time Order Tracking</h3>
+                    <p style="font-size: 13px; color: #64748b;">Track dispatch, courier transit, out for delivery, and arrival at your doorstep.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero" style="margin-top:35px; padding:40px 20px;">
+            <h2>Ready to Order?</h2>
+            <p>Find a game that matches your interests and get it delivered straight to your home.</p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <a href="games.html" class="btn">Browse All Games</a>
+                <a href="order-tracking.html" class="btn btn-secondary">Track Existing Order</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Board Game Hub. All rights reserved. Made for board game enthusiasts.</p>
+    </footer>
+
+    <script src="js/games-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('homeFeaturedGrid');
+            if (grid && typeof GAMES_DATA !== 'undefined') {
+                const featured = GAMES_DATA.slice(0, 4);
+                grid.innerHTML = featured.map(game => `
+                    <div class="game-card">
+                        <div>
+                            <img src="${game.imageUrl}" alt="${game.name}" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'">
+                            <span class="game-badge">${game.category}</span>
+                            <h3>${game.name}</h3>
+                            <p style="color: #64748b; font-size: 14px; margin-bottom: 8px;">${game.description}</p>
+                        </div>
+                        <div>
+                            <div class="game-price">${formatCurrency(game.price)}</div>
+                            <div class="actions" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <a class="btn btn-outline" style="flex: 1; min-width: 70px; padding: 8px 6px; font-size: 13px;" href="game-details.html?id=${game.id}">
+                                    Details
+                                </a>
+                                <button class="btn" style="flex: 1.2; min-width: 95px; padding: 8px 6px; font-size: 13px;" onclick="addToCart(${game.id})">
+                                    🛒 Add to Cart
+                                </button>
+                                <button class="btn btn-success" style="flex: 1; min-width: 85px; padding: 8px 6px; font-size: 13px;" onclick="buyNow(${game.id})">
+                                    ⚡ Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>
