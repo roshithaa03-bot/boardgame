@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Board Game Hub
 
 ## Project Overview
@@ -53,3 +54,6 @@ The deployed demo uses an in-memory H2 database seeded by `backend/src/main/reso
 **Demo data is not durable**: it resets when the service restarts or redeploys. For persistent user data, configure a managed MySQL database and deploy with the `mysql` Spring profile using `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
 
 The Docker build uses Java 17 and Maven, and the web app is served from Spring Boot's `src/main/resources/static` directory.
+=======
+# boardgame
+>>>>>>> a39ad70df323bc8693ec56cb650faeb7c9bbe5f9
