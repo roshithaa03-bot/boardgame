@@ -101,6 +101,6 @@ public class UserService {
             return Optional.of(user);
         }
 
-        return Optional.empty();
-    }
+            return userRepository.save(user);
+}
 }
