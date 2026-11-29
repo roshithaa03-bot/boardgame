@@ -7,9 +7,9 @@ import com.boardgamehub.model.User;
 import com.boardgamehub.repository.RoleRepository;
 import com.boardgamehub.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -57,7 +57,7 @@ public class UserService {
         user.setUsername(dto.getUsername());
         user.setEmail(dto.getEmail());
 
-        // Encrypt password before saving
+        // Encrypt password before storing
         user.setPasswordHash(passwordEncoder.encode(dto.getPassword()));
 
         user.setFullName(dto.getFullName());
@@ -71,13 +71,13 @@ public class UserService {
     @Transactional(readOnly = true)
     public Optional<User> loginUser(String username, String password) {
 
-        Optional<User> userOptional = userRepository.findByUsername(username);
+        Optional<User> result = userRepository.findByUsername(username);
 
-        if (userOptional.isEmpty()) {
+        if (result.isEmpty()) {
             return Optional.empty();
         }
 
-        User user = userOptional.get();
+        User user = result.get();
 
         if (passwordEncoder.matches(password, user.getPasswordHash())) {
             return Optional.of(user);
@@ -86,4 +86,5 @@ public class UserService {
         return Optional.empty();
     }
 }
+
 
