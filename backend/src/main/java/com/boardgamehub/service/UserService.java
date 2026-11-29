@@ -1,4 +1,3 @@
-```java
 package com.boardgamehub.service;
 
 import com.boardgamehub.dto.UserRegisterDto;
@@ -105,4 +104,3 @@ public class UserService {
         return Optional.empty();
     }
 }
-```
